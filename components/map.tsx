@@ -8,12 +8,16 @@ import {
   Plus,
 } from "lucide-react"
 import { dimensions, numberLabel } from "@/lib/course"
-import { Vortex, World } from "./worlds"
+import { sqlLessonCount, sqlMoon } from "@/lib/sql-course"
+import { Moon, Vortex, World } from "./worlds"
 
 interface MapProps {
   selected: number
   completed: number
+  sqlCompleted: number
+  moonSelected: boolean
   onSelect: (index: number) => void
+  onSelectMoon: () => void
 }
 
 const positions = [
@@ -28,11 +32,15 @@ const positions = [
   [41, 82],
   [74, 81],
 ]
+const moonPosition = [88, 37]
 
 export const StarMap = memo(function StarMap({
   selected,
   completed,
+  sqlCompleted,
+  moonSelected,
   onSelect,
+  onSelectMoon,
 }: MapProps) {
   const [zoom, setZoom] = useState(1)
   const scroller = useRef<HTMLDivElement>(null)
@@ -43,7 +51,7 @@ export const StarMap = memo(function StarMap({
     requestAnimationFrame(() => {
       const el = scroller.current
       if (!el) return
-      const [x, y] = positions[selected]
+      const [x, y] = moonSelected ? moonPosition : positions[selected]
       el.scrollTo(
         (el.scrollWidth * x) / 100 - el.clientWidth / 2,
         (el.scrollHeight * y) / 100 - el.clientHeight / 2,
@@ -108,11 +116,12 @@ export const StarMap = memo(function StarMap({
           </svg>
           {dimensions.map((d, i) => {
             const isLocked = completed < i * 5
-            const isActive = selected === i
+            const isActive = !moonSelected && selected === i
             return (
               <button
                 key={d.name}
                 className="planet"
+                data-index={i}
                 style={{
                   left: `${positions[i][0]}%`,
                   top: `${positions[i][1]}%`,
@@ -147,6 +156,33 @@ export const StarMap = memo(function StarMap({
               </button>
             )
           })}
+          <button
+            className="planet moon"
+            style={{
+              left: `${moonPosition[0]}%`,
+              top: `${moonPosition[1]}%`,
+            }}
+            aria-label={`${sqlMoon.name}, SQL refresher`}
+            aria-pressed={moonSelected}
+            onClick={onSelectMoon}
+          >
+            {moonSelected && (
+              <>
+                <Vortex />
+                <ChevronDown className="pointer" strokeWidth={4} />
+              </>
+            )}
+            <Moon />
+            {sqlCompleted >= sqlLessonCount && (
+              <span className="padlock done">
+                <Check />
+              </span>
+            )}
+            <span className="planet-label">
+              <span>SQL</span>
+              {sqlMoon.short}
+            </span>
+          </button>
         </div>
       </div>
       <div className="map-tools">

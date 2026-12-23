@@ -10,6 +10,7 @@ import {
   Terminal,
 } from "lucide-react"
 import { dimensions, missions, numberLabel } from "@/lib/course"
+import { sqlChapters, sqlLessonCount, sqlLessons } from "@/lib/sql-course"
 import { credits, goods, type Player } from "@/lib/player"
 import { Catalog, Lesson, Notebook, Steps } from "./workspace"
 import { Simulator } from "./simulators"
@@ -98,11 +99,14 @@ export default function Extras({
           </label>
           <p>
             Progress and purchases are saved in this browser. {player.completed}{" "}
-            of 50 missions complete.
+            of 50 missions complete. Query Moon: {player.sqlCompleted} of{" "}
+            {sqlLessonCount} lessons complete.
           </p>
           {confirm ? (
             <div className="well stack">
-              <strong>Clear all progress and purchases?</strong>
+              <strong>
+                Clear campaign progress, Query Moon progress, and purchases?
+              </strong>
               <div className="actions">
                 <button className="secondary" onClick={() => setConfirm(false)}>
                   Cancel
@@ -227,6 +231,26 @@ function Codex({
           ))}
         </details>
       ))}
+      <details>
+        <summary>Query Moon · SQL refresher</summary>
+        {sqlChapters.map((chapter, i) => (
+          <div key={chapter.name} className="mt-4">
+            <strong>
+              CH{i + 1}: {chapter.name}
+            </strong>
+            {sqlLessons
+              .filter((lesson) => lesson.chapter === i)
+              .map((lesson) => (
+                <div key={lesson.name} className="mt-4">
+                  <strong>{lesson.name}</strong>
+                  <Lesson text={lesson.teaches} />
+                  <Steps text={lesson.steps} />
+                  <p>{lesson.hint}</p>
+                </div>
+              ))}
+          </div>
+        ))}
+      </details>
     </>
   )
 }

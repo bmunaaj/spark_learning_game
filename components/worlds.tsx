@@ -109,6 +109,50 @@ export function World({ index }: { index: number }) {
   )
 }
 
+export function Moon() {
+  const id = useId().replaceAll(":", "")
+  return (
+    <svg
+      viewBox="-92 -92 184 184"
+      aria-hidden="true"
+      className="world"
+      fill="none"
+      stroke="#100d29"
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <defs>
+        <radialGradient id={`${id}p`} cx=".28" cy=".21" r=".84">
+          {["#e7f7ff", "#8fd4ff", "#4b7ad6", "#24356e"].map((color, i) => (
+            <stop key={color} offset={[0, 0.44, 0.8, 1][i]} stopColor={color} />
+          ))}
+        </radialGradient>
+        <clipPath id={`${id}c`}>
+          <circle r="56" />
+        </clipPath>
+      </defs>
+      <circle r="57" fill={`url(#${id}p)`} strokeWidth="4" />
+      <g clipPath={`url(#${id}c)`}>
+        <circle cx="-18" cy="-10" r="11" fill="#6ea4d8" opacity=".55" />
+        <circle cx="16" cy="8" r="16" fill="#5b8fc8" opacity=".45" />
+        <circle cx="-6" cy="24" r="8" fill="#7eb0dc" opacity=".5" />
+        <path
+          d="M-28 6h22M-28 14h16M8-18h18"
+          stroke="#d7f3ff"
+          strokeWidth="3"
+        />
+        <path
+          d="M-52 1A52 52 0 0 1 25-45"
+          stroke="#fff"
+          strokeOpacity=".43"
+          strokeWidth="3.5"
+        />
+      </g>
+    </svg>
+  )
+}
+
 export function Vortex() {
   return (
     <svg

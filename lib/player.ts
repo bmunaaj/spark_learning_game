@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { sqlLessonCount } from "./sql-course"
 
 export const goods = [
   {
@@ -35,6 +36,7 @@ export const goods = [
 
 export interface Player {
   completed: number
+  sqlCompleted: number
   owned: string[]
   enabled: string[]
   sound: boolean
@@ -44,6 +46,7 @@ export interface Player {
 
 export const initial: Player = {
   completed: 0,
+  sqlCompleted: 0,
   owned: [],
   enabled: [],
   sound: true,
@@ -52,15 +55,28 @@ export const initial: Player = {
 }
 const saveKey = "portal-404-v1"
 
+export function xp(player: Player) {
+  return player.completed * 500 + player.sqlCompleted * 100
+}
+
 export function credits(player: Player) {
   return (
-    player.completed * 100 -
+    player.completed * 100 +
+    player.sqlCompleted * 20 -
     goods.reduce(
       (sum, item) =>
         player.owned.includes(item.name) ? sum + item.price : sum,
       0,
     )
   )
+}
+
+function readSqlCompleted(value: unknown) {
+  return Number.isInteger(value) &&
+    (value as number) >= 0 &&
+    (value as number) <= sqlLessonCount
+    ? (value as number)
+    : 0
 }
 
 export function usePlayer() {
@@ -80,7 +96,12 @@ export function usePlayer() {
         Array.isArray(data.owned) &&
         Array.isArray(data.enabled)
       ) {
-        setPlayer({ ...initial, ...data, seenGuide: data.seenGuide === true })
+        setPlayer({
+          ...initial,
+          ...data,
+          sqlCompleted: readSqlCompleted(data.sqlCompleted),
+          seenGuide: data.seenGuide === true,
+        })
       }
     } catch {
       setOffline(true)

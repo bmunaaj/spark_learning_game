@@ -315,10 +315,16 @@ h1 {
   place-items: center;
   border-radius: 50%;
 }
+.planet.moon {
+  --size: min(10.4cqw, 13cqh);
+}
 .planet[aria-pressed="true"] {
   --size: min(20.5cqw, 24.8cqh);
   z-index: 1;
   color: var(--lime);
+}
+.planet.moon[aria-pressed="true"] {
+  --size: min(13.2cqw, 16cqh);
 }
 .planet:hover {
   z-index: 2;
@@ -445,7 +451,7 @@ h1 {
 .map-tools svg {
   width: 48%;
 }
-.map:has(.planet:nth-last-child(3)[aria-pressed="true"]) .map-tools {
+.map:has(.planet[data-index="7"][aria-pressed="true"]) .map-tools {
   left: auto;
   right: 3%;
 }
@@ -516,6 +522,31 @@ h1 {
   color: #b8b4d0;
   font-size: clamp(15px, 3.97cqw, 20px);
   line-height: 1.42;
+}
+.course-nav {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.course-nav label {
+  display: grid;
+  gap: 6px;
+  color: #c2bdd8;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.course-nav select {
+  width: 100%;
+  border: 1px solid #51476f;
+  border-radius: 11px;
+  background: #242139;
+  color: #f1efff;
+  padding: 10px 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 550;
 }
 .mission-count {
   display: flex;
@@ -772,8 +803,14 @@ h1 {
   .planet {
     --size: 19cqw;
   }
+  .planet.moon {
+    --size: 12cqw;
+  }
   .planet[aria-pressed="true"] {
     --size: 23cqw;
+  }
+  .planet.moon[aria-pressed="true"] {
+    --size: 15cqw;
   }
   .planet-label {
     font-size: min(2cqw, 15px);
@@ -818,8 +855,14 @@ h1 {
   .planet {
     --size: 21.5cqw;
   }
+  .planet.moon {
+    --size: 13.5cqw;
+  }
   .planet[aria-pressed="true"] {
     --size: 25cqw;
+  }
+  .planet.moon[aria-pressed="true"] {
+    --size: 16.5cqw;
   }
   .planet-label {
     white-space: normal;
