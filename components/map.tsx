@@ -133,8 +133,12 @@ export const StarMap = memo(function StarMap({
               >
                 {isActive && (
                   <>
-                    <Vortex />
-                    <ChevronDown className="pointer" strokeWidth={4} />
+                    <span className="vortex-spin">
+                      <Vortex />
+                    </span>
+                    <span className="pointer-bob">
+                      <ChevronDown className="pointer" strokeWidth={4} />
+                    </span>
                   </>
                 )}
                 <World index={i} />
@@ -168,8 +172,12 @@ export const StarMap = memo(function StarMap({
           >
             {moonSelected && (
               <>
-                <Vortex />
-                <ChevronDown className="pointer" strokeWidth={4} />
+                <span className="vortex-spin">
+                  <Vortex />
+                </span>
+                <span className="pointer-bob">
+                  <ChevronDown className="pointer" strokeWidth={4} />
+                </span>
               </>
             )}
             <Moon />
@@ -240,13 +248,12 @@ function SpaceDetails() {
         [69, 42],
         [12, 64],
         [94, 11],
-      ].map(([x, y], i) => (
+      ].map(([x, y]) => (
         <i
           key={`${x}-${y}`}
           style={{
             left: `${x}%`,
             top: `${y}%`,
-            animationDelay: `-${i * 0.31}s`,
           }}
         />
       ))}
@@ -287,44 +294,45 @@ function SpaceDetails() {
           />
         </svg>
       ))}
-      <svg
-        className="saucer"
-        viewBox="0 0 110 78"
-        stroke="#150f34"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      >
-        <path d="M20 45L32 61 74 61 90 46Z" fill="#575488" />
-        <ellipse cx="53" cy="45" rx="50" ry="13" fill="#9383d6" />
-        <path d="M21 40C21-7 84-7 84 40Q52 54 21 40Z" fill="#56b9de" />
-        <path d="M35 44Q26 21 54 20T71 44Z" fill="#79f766" />
-        <path
-          d="M45 27Q48 37 41 35M59 27Q57 37 64 35M52 19L57 11"
-          fill="none"
-        />
-        <circle cx="58" cy="10" r="3" fill="#93fc4f" />
-        <path
-          d="M30 29Q31 19 41 16"
-          stroke="#d8fffa"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        {[16, 37, 68, 90].map((x) => (
-          <circle
-            key={x}
-            cx={x}
-            cy={x < 20 || x > 80 ? 46 : 51}
-            r="3.6"
-            fill="#ffdc67"
-            strokeWidth="2"
+      <span className="saucer">
+        <svg
+          viewBox="0 0 110 78"
+          stroke="#150f34"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        >
+          <path d="M20 45L32 61 74 61 90 46Z" fill="#575488" />
+          <ellipse cx="53" cy="45" rx="50" ry="13" fill="#9383d6" />
+          <path d="M21 40C21-7 84-7 84 40Q52 54 21 40Z" fill="#56b9de" />
+          <path d="M35 44Q26 21 54 20T71 44Z" fill="#79f766" />
+          <path
+            d="M45 27Q48 37 41 35M59 27Q57 37 64 35M52 19L57 11"
+            fill="none"
           />
-        ))}
-        <path
-          d="M42 64L39 74M52 64L50 72M62 64L61 74"
-          stroke="#5ae8fc"
-          strokeWidth="4"
-        />
-      </svg>
+          <circle cx="58" cy="10" r="3" fill="#93fc4f" />
+          <path
+            d="M30 29Q31 19 41 16"
+            stroke="#d8fffa"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          {[16, 37, 68, 90].map((x) => (
+            <circle
+              key={x}
+              cx={x}
+              cy={x < 20 || x > 80 ? 46 : 51}
+              r="3.6"
+              fill="#ffdc67"
+              strokeWidth="2"
+            />
+          ))}
+          <path
+            d="M42 64L39 74M52 64L50 72M62 64L61 74"
+            stroke="#5ae8fc"
+            strokeWidth="4"
+          />
+        </svg>
+      </span>
     </div>
   )
 }
